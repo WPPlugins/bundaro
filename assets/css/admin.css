@@ -1,0 +1,294 @@
+/*
+ * Bundle, admin settings page polish.
+ *
+ * Lightweight, dependency-free styling layered over the standard WordPress
+ * settings UI: clearly headed sections within a tidy card, accessible "?" help
+ * affordances backed by the native Popover API, and a small product-data panel
+ * hint. The accent is the storefront "parcel twine" amber, carried into admin
+ * for brand family consistency (contrast-checked below). Honours dark mode and
+ * reduced motion.
+ */
+
+.bundle-settings {
+	--bundle-admin-radius: 10px;
+	/*
+	 * Family accent: the storefront "parcel twine" amber, computed against the
+	 * wp-admin surfaces (#fff / #f0f0f1):
+	 *   --bundle-admin-accent      #8a5e26, text/glyph use: 5.66:1 on #fff,
+	 *                                        4.97:1 on #f0f0f1 (passes AA text).
+	 *   --bundle-admin-accent-bar  #ad7a3a, non-text section marker only:
+	 *                                        3.74:1 on #fff (passes 3:1 UI).
+	 */
+	--bundle-admin-accent: #8a5e26;
+	--bundle-admin-accent-bar: #ad7a3a;
+	max-inline-size: 820px;
+}
+
+.bundle-settings__card {
+	margin-block-start: 1rem;
+	padding: clamp(1rem, 0.6rem + 1.5vw, 1.75rem);
+	border: 1px solid #dcdcde;
+	border-radius: var(--bundle-admin-radius);
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Logical groups within the card, each with a real heading. */
+.bundle-section + .bundle-section {
+	margin-block-start: 1.75rem;
+	padding-block-start: 1.5rem;
+	border-block-start: 1px solid #e3e3e6;
+}
+
+.bundle-section__title {
+	margin: 0;
+	padding-block-end: 0.3rem;
+	border-block-end: 2px solid var(--bundle-admin-accent-bar);
+	font-size: 1.05rem;
+	font-weight: 600;
+	line-height: 1.3;
+	color: #1d2327;
+}
+
+.bundle-section__desc {
+	margin-block: 0.5rem 0;
+	max-inline-size: 70ch;
+	color: #50575e;
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+.bundle-settings__card .form-table {
+	margin-block-start: 0.25rem;
+}
+
+.bundle-settings__card .form-table th {
+	inline-size: 220px;
+}
+
+.bundle-settings__intro {
+	max-inline-size: 70ch;
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.bundle-settings__intro code {
+	padding-block: 0.1em;
+	padding-inline: 0.4em;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.06);
+	font-size: 0.9em;
+}
+
+/* "?" help affordance, a real button so it is keyboard operable. */
+.bundle-help {
+	display: inline-grid;
+	place-items: center;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	margin-inline-start: 0.4rem;
+	padding: 0;
+	border: 1px solid var(--bundle-admin-accent);
+	border-radius: 50%;
+	background: transparent;
+	color: var(--bundle-admin-accent);
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1;
+	cursor: help;
+	vertical-align: middle;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bundle-help:hover,
+.bundle-help:focus-visible {
+	background: var(--bundle-admin-accent);
+	color: #fff;
+}
+
+.bundle-help:focus-visible {
+	outline: 2px solid var(--bundle-admin-accent);
+	outline-offset: 2px;
+}
+
+/* Popover help bubble (native [popover]; falls back to a plain visible block). */
+.bundle-help-pop {
+	max-inline-size: 320px;
+	margin: 0;
+	padding: 0.75rem 0.9rem;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	background: #1d2327;
+	color: #f0f0f1;
+	font-size: 0.85rem;
+	line-height: 1.5;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.bundle-help-pop:popover-open {
+	/* Positioned in JS relative to its trigger via the Popover API. */
+	position: fixed;
+}
+
+/* Fallback for browsers without the Popover API: JS toggles .is-open. */
+.bundle-help-pop.is-open {
+	position: absolute;
+	z-index: 100;
+	display: block;
+}
+
+/* Product-data panel fields. */
+.bundle-field input.long {
+	inline-size: 100%;
+	max-inline-size: 24rem;
+}
+
+.bundle-field .description {
+	display: block;
+	margin-block-start: 0.35rem;
+	max-inline-size: 36rem;
+	color: #646970;
+}
+
+/* Product-data panel hint. */
+.bundle-panel-hint {
+	margin: 0.5rem 12px 0;
+	padding: 0.6rem 0.8rem;
+	border-inline-start: 3px solid var(--bundle-admin-accent-bar);
+	background: rgba(173, 122, 58, 0.08);
+	font-size: 0.85rem;
+	line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+	.bundle-settings {
+		/*
+		 * Lift the amber on dark cards (#1d2327): #d6a55c is the storefront's own
+		 * dark-mode twine, 7.11:1 on #1d2327 (AA text). The bar tone passes 3:1.
+		 */
+		--bundle-admin-accent: #d6a55c;
+		--bundle-admin-accent-bar: #d6a55c;
+	}
+
+	.bundle-settings__card {
+		border-color: #3c434a;
+		background: #1d2327;
+	}
+
+	.bundle-section + .bundle-section {
+		border-block-start-color: #3c434a;
+	}
+
+	.bundle-section__title {
+		color: #f0f0f1;
+	}
+
+	.bundle-section__desc {
+		color: #c3c4c7;
+	}
+
+	.bundle-settings__intro code {
+		background: rgba(255, 255, 255, 0.1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bundle-help {
+		transition: none;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * PRO upsell, dismissible banner, sidebar promo, "what PRO adds"
+ * locked cards. Coming-soon variant: soft CTA, no price, no buy button.
+ * Pure advertising (no disabled inputs), scoped to .bundle-settings.
+ *
+ * Accent reuse (WCAG on wp-admin #fff):
+ *   --bundle-admin-accent      #8a5e26, behind WHITE CTA text: 5.66:1 (AA).
+ *   --bundle-admin-accent-bar  #ad7a3a, non-text borders/lock glyphs (3:1 UI).
+ * ------------------------------------------------------------------ */
+
+.bundle-settings {
+	--bundle-pro-muted: #646970;
+	--bundle-pro-radius: 8px;
+	--bundle-pro-radius-sm: 6px;
+	--bundle-pro-gap: 20px;
+}
+
+/* Two-column wrapper (form + promo aside); single column on narrow screens. */
+.bundle-settings .bundle-cols { display: grid; gap: var(--bundle-pro-gap); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 1100px) {
+	.bundle-settings .bundle-cols { grid-template-columns: minmax(0, 1fr) 300px; }
+}
+
+/* Top banner */
+.bundle-settings .bundle-pro-banner {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 1em 0 var(--bundle-pro-gap);
+	padding: 12px 16px;
+	border: 1px solid color-mix(in srgb, var(--bundle-admin-accent-bar) 30%, #dcdcde);
+	border-inline-start: 4px solid var(--bundle-admin-accent-bar);
+	border-radius: var(--bundle-pro-radius);
+	background: color-mix(in srgb, var(--bundle-admin-accent-bar) 7%, #fff);
+}
+.bundle-settings .bundle-pro-banner__tag,
+.bundle-settings .bundle-pro-card__badge,
+.bundle-settings .bundle-pro-aside__eyebrow {
+	font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.bundle-settings .bundle-pro-banner__tag { flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; color: #fff; background: var(--bundle-admin-accent); }
+.bundle-settings .bundle-pro-banner__text { flex: 1 1 auto; margin: 0; color: #1d2327; }
+.bundle-settings .bundle-pro-banner__sub { margin-inline-start: 4px; color: var(--bundle-pro-muted); }
+.bundle-settings .bundle-pro-banner__price { margin-inline-start: 6px; color: var(--bundle-pro-muted); font-weight: 600; white-space: nowrap; }
+.bundle-settings .bundle-pro-banner__dismiss { flex: 0 0 auto; font-size: 18px; line-height: 1; text-decoration: none; color: var(--bundle-pro-muted); padding: 4px; border-radius: 4px; }
+.bundle-settings .bundle-pro-banner__dismiss:hover { color: #1d2327; background: rgba(0, 0, 0, .05); }
+
+/* Accent CTA buttons (override WP blue with the readable dark accent) */
+.bundle-settings .bundle-pro-banner__cta.button-primary,
+.bundle-settings .bundle-pro-aside__cta.button-primary {
+	background: var(--bundle-admin-accent); border-color: color-mix(in srgb, var(--bundle-admin-accent) 80%, #000); color: #fff; text-shadow: none; box-shadow: none;
+}
+.bundle-settings .bundle-pro-banner__cta.button-primary:hover,
+.bundle-settings .bundle-pro-aside__cta.button-primary:hover { background: color-mix(in srgb, var(--bundle-admin-accent) 88%, #000); }
+
+/* Sidebar promo card */
+.bundle-settings .bundle-pro-aside {
+	background: #fff; border: 1px solid #dcdcde; border-top: 3px solid var(--bundle-admin-accent-bar); border-radius: var(--bundle-pro-radius); padding: 18px 20px; position: sticky; top: 40px;
+}
+.bundle-settings .bundle-pro-aside__eyebrow { margin: 0 0 4px; color: var(--bundle-admin-accent); }
+.bundle-settings .bundle-pro-aside__heading { margin: 0 0 12px; font-size: 16px; line-height: 1.3; }
+.bundle-settings .bundle-pro-aside__list { margin: 0 0 16px; padding: 0; list-style: none; }
+.bundle-settings .bundle-pro-aside__list li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; color: #1d2327; font-size: 13px; }
+.bundle-settings .bundle-pro-aside__lock::before,
+.bundle-settings .bundle-pro-card__lock::before { content: "\f160"; font-family: dashicons; font-size: 15px; line-height: 1.2; color: var(--bundle-admin-accent-bar); }
+.bundle-settings .bundle-pro-aside__cta { width: 100%; text-align: center; }
+.bundle-settings .bundle-pro-aside__price { margin: 10px 0 0; font-size: 12px; color: var(--bundle-pro-muted); text-align: center; }
+
+/* "What PRO adds" locked cards */
+.bundle-settings .bundle-pro-cards { max-width: 60rem; margin: var(--bundle-pro-gap) 0 0; }
+.bundle-settings .bundle-pro-cards__title { font-size: 15px; margin: 0 0 12px; }
+.bundle-settings .bundle-pro-cards__grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.bundle-settings .bundle-pro-card { position: relative; padding: 16px; border: 1px solid #dcdcde; border-radius: var(--bundle-pro-radius-sm); background: color-mix(in srgb, var(--bundle-admin-accent-bar) 3%, #fff); }
+.bundle-settings .bundle-pro-card__badge { position: absolute; top: 12px; inset-inline-end: 12px; padding: 1px 7px; border-radius: 999px; color: var(--bundle-admin-accent); border: 1px solid color-mix(in srgb, var(--bundle-admin-accent-bar) 40%, #fff); }
+.bundle-settings .bundle-pro-card__lock { display: inline-block; margin-bottom: 6px; }
+.bundle-settings .bundle-pro-card__title { margin: 0 0 6px; font-size: 14px; line-height: 1.3; }
+.bundle-settings .bundle-pro-card__desc { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--bundle-pro-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+	.bundle-settings .bundle-pro-banner__cta, .bundle-settings .bundle-pro-aside__cta { transition: background-color .15s ease, border-color .15s ease; }
+}
+
+/* Dark mode: lift surfaces + text so the promo matches the settings card. */
+@media (prefers-color-scheme: dark) {
+	.bundle-settings .bundle-pro-banner { background: color-mix(in srgb, var(--bundle-admin-accent-bar) 12%, #1d2327); border-color: #3c434a; }
+	.bundle-settings .bundle-pro-banner__text { color: #f0f0f1; }
+	.bundle-settings .bundle-pro-banner__dismiss:hover { color: #f0f0f1; background: rgba(255, 255, 255, .08); }
+	.bundle-settings .bundle-pro-aside { background: #1d2327; border-color: #3c434a; }
+	.bundle-settings .bundle-pro-aside__list li { color: #f0f0f1; }
+	.bundle-settings .bundle-pro-card { background: color-mix(in srgb, var(--bundle-admin-accent-bar) 8%, #1d2327); border-color: #3c434a; }
+	.bundle-settings .bundle-pro-card__title { color: #f0f0f1; }
+	.bundle-settings .bundle-pro-banner__cta.button-primary,
+	.bundle-settings .bundle-pro-aside__cta.button-primary { color: #fff; }
+}
